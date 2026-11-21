@@ -1,24 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
-import './styleSheet.css';
-
-const CANCIONES = [
-    {
-        id: 1,
-        seccion: 'explorar',
-        titulo: 'Everscape',
-        artista: 'Millsage',
-        imagen: '/everscape.png',
-        audio: '/Millsage-Everscape.mp3',
-    },
-    {
-        id: 2,
-        seccion: 'explorar',
-        titulo: 'In Your Eyes',
-        artista: 'The Weeknd',
-        imagen: '/AfterHours-TheWeeknd.png',
-        audio: '/InYourEyes-TheWeeknd.mp3',
-    },
-];
+import './styles/tokens.css';
+import CANCIONES from './data/mockData.js'
+import Sidebar from './components/organisms/Sidebar.jsx';
+import './stylesheet.css';
 
 function TarjetaCancion({ cancion, onSeleccionar }) {
     return (
@@ -109,30 +93,11 @@ export default function App() {
             <div className="fondo-gradiente"></div>
 
             <div className="layout">
-                <div className="sidebar-menu">
-                    <div className="div-icono">
-                        <img src="/ytmusic_logo.png" alt="Logo" className="icon" />
-                    </div>
-
-                    <div className="usuario-widget">
-                        <img src="/HOTARU-CHAN.png" alt="Foto de perfil" className="usuario-pfp" />
-                        <div className="usuario-datos">
-                            <span className="usuario-nombre">Claudia Cortes</span>
-                            <span className="usuario-plan">YouTube Music</span>
-                        </div>
-                    </div>
-
-                    {menuOpciones.map((opcion) => (
-                        <div key={opcion.id}>
-                            <button
-                                className={pantallaActiva === opcion.id ? 'seleccionada' : ''}
-                                onClick={() => setPantallaActiva(opcion.id)}
-                            >
-                                {opcion.label}
-                            </button>
-                        </div>
-                    ))}
-                </div>
+                <Sidebar
+                    opciones={menuOpciones}
+                    pantallaActiva={pantallaActiva}
+                    onCambiarPantalla={setPantallaActiva}
+                />
 
                 <main>
                     <section id="inicio" className={`pantalla ${pantallaActiva === 'inicio' ? 'seleccionada' : ''}`}>
@@ -183,7 +148,7 @@ export default function App() {
                     </div>
                 </div>
 
-                <div className="controles-audio">
+                <div className="controles-player">
                     <button id="btn-play" onClick={darlePlay}>
                         {reproduciendo ? '⏸' : '▶'}
                     </button>
