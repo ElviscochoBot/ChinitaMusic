@@ -1,7 +1,7 @@
 import { Menu, CircleUserRound } from 'lucide-react';
 import Searchbar from '../molecules/SearchBar';
 
-export default function Navbar({ isLoggedIn, setSidebarColapsada, setIsLoggedIn }) {
+export default function Navbar({ isLoggedIn, setSidebarColapsada, onAlternarSesion }) {
     return (
         <header className="topbar">
             <button className="btn-sidebar" onClick={() => setSidebarColapsada(v => !v)}>
@@ -18,7 +18,7 @@ export default function Navbar({ isLoggedIn, setSidebarColapsada, setIsLoggedIn 
 
                 <button
                     className="btn-profile"
-                    onClick={() => setIsLoggedIn(v => !v)}
+                    onClick={onAlternarSesion}
                     aria-label={isLoggedIn ? 'Cerrar sesión' : 'Iniciar sesión'}
                 >
                     {isLoggedIn ? (

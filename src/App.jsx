@@ -21,6 +21,12 @@ export default function App() {
 
     const player = useAudioPlayer();
 
+    const alternarSesion = () => {
+        const enPantallaPrivada = pantallaActiva === 'biblioteca' || pantallaActiva === 'historial';
+        if (isLoggedIn && enPantallaPrivada) setPantallaActiva('inicio');
+        setIsLoggedIn(!isLoggedIn);
+    };
+
     const visibles = (secciones) => secciones.filter((s) => isLoggedIn || !s.requiereSesion);
 
     return (
@@ -28,7 +34,7 @@ export default function App() {
             <Navbar
                 isLoggedIn={isLoggedIn}
                 setSidebarColapsada={setSidebarColapsada}
-                setIsLoggedIn={setIsLoggedIn}
+                onAlternarSesion={alternarSesion}
             />
 
             <div className="layout">
