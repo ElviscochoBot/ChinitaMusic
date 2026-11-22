@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Chip from '../atoms/Chip.jsx';
-import MediaCard from '../molecules/MediaCard.jsx';
+import Card from '../molecules/Card.jsx';
 
 export default function FeaturedSection({ data, moods, personalizada, usuario, onReproducir }) {
     const filaRef = useRef(null);
@@ -41,7 +41,7 @@ export default function FeaturedSection({ data, moods, personalizada, usuario, o
 
             <div className="featured-row" ref={filaRef}>
                 {data.items.map((item) => (
-                    <MediaCard key={item.id} item={item} onPlay={onReproducir} />
+                    <Card key={item.id} item={item} onPlay={onReproducir} />
                 ))}
             </div>
         </section>
