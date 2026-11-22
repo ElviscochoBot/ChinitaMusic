@@ -142,7 +142,7 @@ export default function App() {
                                 onSeleccionar={reproducirCancion}//SE CREA EL HISTORIAL, SI NO HAY NADA EN EL HISTORIAL, SE MUESTRA EL TEXTO 'HISTORIAL VACIO'
                             />
                         ) : (
-                            <h1>Historial vacío</h1>
+                            <h1>Historial Vacío</h1>
                         )}
 
                     </section>
