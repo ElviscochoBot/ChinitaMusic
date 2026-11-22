@@ -1,28 +1,54 @@
-export default function Sidebar({ opciones, pantallaActiva, onCambiarPantalla }) {
+import { Home, Compass, Library, History, Plus, ListMusic, Menu } from 'lucide-react';
+
+const OPCIONES = [
+    { id: 'inicio',     label: 'Principal',     icono: Home,    requiereSesion: false },
+    { id: 'explorar',   label: 'Explorar',   icono: Compass, requiereSesion: false },
+    { id: 'biblioteca', label: 'Biblioteca', icono: Library, requiereSesion: true },
+    { id: 'historial',  label: 'Historial',  icono: History, requiereSesion: true },
+];
+
+export default function Sidebar({ colapsada, pantallaActiva, onCambiarPantalla, isLoggedIn, playlists }) {
+
+    const opcionesVisibles = OPCIONES.filter((o) => isLoggedIn || !o.requiereSesion);
+
     return (
-        <div className="sidebar-menu">
-            <div className="div-icono">
-                <img src="/ytmusic_logo.png" alt="Logo" className="icon" />
-            </div>
+        <div className={`sidebar-menu ${colapsada ? 'colapsada' : ''}`}>
 
-            <div className="usuario-widget">
-                <img src="/HOTARU-CHAN.png" alt="Foto de perfil" className="usuario-pfp" />
-                <div className="usuario-datos">
-                    <span className="usuario-nombre">Claudia Cortes</span>
-                    <span className="usuario-plan">YouTube Music</span>
-                </div>
-            </div>
+            <nav>
+                {opcionesVisibles.map((opcion) => {
+                    const Icono = opcion.icono;
+                    return(
+                        <div key={opcion.id}>
+                            <button
+                                className={pantallaActiva === opcion.id ? 'seleccionada' : ''}
+                                onClick={() => onCambiarPantalla(opcion.id)}
+                            >
+                                <Icono size={20}/>
+                                <span>{'ㅤ'}{opcion.label}</span>
+                            </button>
+                        </div>
+                    );
+                })}
+            </nav>
 
-            {opciones.map((opcion) => (
-                <div key={opcion.id}>
-                    <button
-                        className={pantallaActiva === opcion.id ? 'seleccionada' : ''}
-                        onClick={() => onCambiarPantalla(opcion.id)}
-                    >
-                        {opcion.label}
+            <hr className="sidebar-separador" />
+
+            {isLoggedIn && (
+                <div className="sidebar-personalized">
+
+                    <button className="btn-nueva-playlist">
+                        <Plus size={20} />
+                        <span>Nueva playlist</span>
                     </button>
+
+                    {playlists.map((playlist) => (
+                        <button key={playlist.id} className="item-playlist">
+                            <ListMusic size={18} />
+                            <span>{playlist.titulo}</span>
+                        </button>
+                    ))}
                 </div>
-            ))}
+            )}
         </div>
     );
 }

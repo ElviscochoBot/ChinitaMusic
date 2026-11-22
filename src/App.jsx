@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
+import {ChevronLeft, Menu} from 'lucide-react';
 import './styles/tokens.css';
-import { SECCIONES_INICIO } from './data/mockData.js';
+import { SECCIONES_INICIO, PLAYLISTS_USUARIO, SECCIONES_EXPLORAR } from './data/mockData.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
 import Card from './components/molecules/Card.jsx';
 import './stylesheet.css';
@@ -20,6 +21,8 @@ function CardSection({ titulo, items, onSeleccionar }) {
 }
 
 export default function App() {
+    const [sidebarColapsada, setSidebarColapsada] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(true);
     const [pantallaActiva, setPantallaActiva] = useState('inicio');
     const [cancionActual, setCancionActual] = useState(null);
     const [reproduciendo, setReproduciendo] = useState(false);
@@ -28,14 +31,6 @@ export default function App() {
     const [volumen, setVolumen] = useState(0.5);
 
     const audioRef = useRef(null);
-
-    const menuOpciones = [
-        { id: 'inicio', label: 'Inicio' },
-        { id: 'explorar', label: 'Explorar' },
-        { id: 'biblioteca', label: 'Biblioteca' },
-        { id: 'historial', label: 'Historial' },
-        { id: 'playlists', label: 'Playlists' },
-    ];
 
     // EL AUDIO SE SETEA EN 50% POR DEFECTO
     useEffect(() => {
@@ -97,11 +92,22 @@ export default function App() {
         <>
             <div className="fondo-gradiente"></div>
 
+            <header className="topbar">
+                <button className="btn-sidebar" onClick={() => setSidebarColapsada(v => !v)}>
+                    <Menu size={20} />
+                </button>
+                <picture class="style-scope ytmusic-logo">
+                    <img class="logo style-scope ytmusic-logo" alt="" src="//music.youtube.com/img/on_platform_logo_dark.svg"></img>
+                </picture>
+            </header>
+
             <div className="layout">
                 <Sidebar
-                    opciones={menuOpciones}
+                    colapsada={sidebarColapsada}
                     pantallaActiva={pantallaActiva}
                     onCambiarPantalla={setPantallaActiva}
+                    isLoggedIn={isLoggedIn}
+                    playlists={PLAYLISTS_USUARIO}
                 />
 
                 <main>
@@ -113,7 +119,9 @@ export default function App() {
                     </section>
                     
                     <section id="explorar" className={`pantalla ${pantallaActiva === 'explorar' ? 'seleccionada' : ''}`}>
-                         
+                         {SECCIONES_EXPLORAR.map((seccion) => (
+                                <CardSection key={seccion.id} titulo={seccion.titulo} items={seccion.items} onSeleccionar={reproducirCancion} />
+                            ))}
                         
                     </section>
 
@@ -132,6 +140,15 @@ export default function App() {
             </div>
 
             <footer className="player">
+                <div>
+                    <button id="btn-anterior" onClick={darlePlay}>
+                        <ChevronLeft size={25}/>
+                    </button>
+                    <button id="btn-play" onClick={darlePlay}>
+                        {reproduciendo ? '⏸' : '▶'}
+                    </button>
+                </div>
+                
                 <div className="cancion-actual">
                     <img
                         id="player-img"
@@ -149,9 +166,6 @@ export default function App() {
                 </div>
 
                 <div className="controles-player">
-                    <button id="btn-play" onClick={darlePlay}>
-                        {reproduciendo ? '⏸' : '▶'}
-                    </button>
                     <span id="tiempo-actual">{formatearTiempo(tiempoActual)}</span>
                     <input
                         type="range"

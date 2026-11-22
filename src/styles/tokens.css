@@ -1,10 +1,14 @@
 :root {
-  --color-bg-base: #030303;
-  --color-surface: #212121;
-  --color-text-primary: #ffffff;
-  --color-text-secondary: rgba(255, 255, 255, 0.65);
-  --color-border: rgba(255, 255, 255, 0.15);
-  --radius-card: 8px;
-  --sidebar-width: 240px;
-  --width-card: 250px;
+    --color-bg-base: #030303;
+    --color-surface: #212121;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: rgba(255, 255, 255, 0.65);
+    --color-border: rgba(255, 255, 255, 0.15);
+    --radius-card: 8px;
+    --topbar-height: 64px;
+    --sidebar-w: 240px;
+    --sidebar-w-mini: 72px;
+    --sidebar-width: 240px;
+    --width-card: 250px;
+    --height-player: 76px;
 }
