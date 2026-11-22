@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
-import {ChevronLeft, Menu} from 'lucide-react';
+import {ChevronLeft } from 'lucide-react';
 import './styles/tokens.css';
 import { SECCIONES_INICIO, PLAYLISTS_USUARIO, SECCIONES_EXPLORAR } from './data/mockData.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
+import Navbar from './components/organisms/Navbar.jsx';
 import Card from './components/molecules/Card.jsx';
 import './stylesheet.css';
 
@@ -91,14 +92,11 @@ export default function App() {
     return (
         <>
 
-            <header className="topbar">
-                <button className="btn-sidebar" onClick={() => setSidebarColapsada(v => !v)}>
-                    <Menu size={20} />
-                </button>
-                <picture className="style-scope ytmusic-logo">
-                    <img className="logo style-scope ytmusic-logo" alt="" src="//music.youtube.com/img/on_platform_logo_dark.svg"></img>
-                </picture>
-            </header>
+            <Navbar
+                isLoggedIn={isLoggedIn}
+                setSidebarColapsada={setSidebarColapsada}
+                setIsLoggedIn={setIsLoggedIn}
+            />
 
             <div className="layout">
                 <div className="fondo-gradiente"></div>
@@ -114,13 +112,13 @@ export default function App() {
                 <main>
                     {/* Reemplacé el "Explorar" que tenias escrito por un mapeo que automaticamente hace todas las secciones en Inicio, todo lo saco de mockData.js*/}
                     <section id="inicio" className={`pantalla ${pantallaActiva === 'inicio' ? 'seleccionada' : ''}`}>
-                        {SECCIONES_INICIO.map((seccion) => (
+                        {SECCIONES_INICIO.filter((o) => isLoggedIn || !o.requiereSesion).map((seccion) => (
                                 <CardSection key={seccion.id} titulo={seccion.titulo} items={seccion.items} onSeleccionar={reproducirCancion} />
                             ))}
                     </section>
                     
                     <section id="explorar" className={`pantalla ${pantallaActiva === 'explorar' ? 'seleccionada' : ''}`}>
-                         {SECCIONES_EXPLORAR.map((seccion) => (
+                         {(SECCIONES_EXPLORAR.filter((o) => isLoggedIn || !o.requiereSesion)).map((seccion) => (
                                 <CardSection key={seccion.id} titulo={seccion.titulo} items={seccion.items} onSeleccionar={reproducirCancion} />
                             ))}
                         

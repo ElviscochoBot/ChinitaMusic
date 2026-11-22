@@ -1,9 +1,29 @@
-export default function Navbar({ isLoggedIn }) {
+import { Menu, CircleUserRound } from 'lucide-react';
+
+export default function Navbar({ isLoggedIn, setSidebarColapsada, setIsLoggedIn }) {
     return (
-        <div className="div-icono">
-            <picture class="style-scope ytmusic-logo">
-                <img class="logo style-scope ytmusic-logo" alt="" src="//music.youtube.com/img/on_platform_logo_dark.svg"></img>
+        <header className="topbar">
+            <button className="btn-sidebar" onClick={() => setSidebarColapsada(v => !v)}>
+                <Menu size={20} />
+            </button>
+            <picture className="style-scope ytmusic-logo">
+                <img className="logo" alt="" src="/on_platform_logo_dark.svg"/>
             </picture>
-        </div>
+            <div className="perfil-grupo">
+                {isLoggedIn && <span className="perfil-nombre">Claudia Cortes</span>}
+
+                <button
+                    className="btn-profile"
+                    onClick={() => setIsLoggedIn(v => !v)}
+                    aria-label={isLoggedIn ? 'Cerrar sesión' : 'Iniciar sesión'}
+                >
+                    {isLoggedIn ? (
+                        <img className="usuario-pfp" src="/HOTARU-CHAN.png" alt="Foto de perfil" />
+                    ) : (
+                        <CircleUserRound size={36} />
+                    )}
+                </button>
+            </div>
+        </header>
     );
 }
