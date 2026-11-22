@@ -29,12 +29,12 @@ export default function App() {
     const [reproduciendo, setReproduciendo] = useState(false);
     const [tiempoActual, setTiempoActual] = useState(0);
     const [duracion, setDuracion] = useState(0);
-    const [volumen, setVolumen] = useState(0.5);
+    const [volumen, setVolumen] = useState(0.35);
     const [historial, setHistorial] = useState([]);
 
     const audioRef = useRef(null);
 
-    // EL AUDIO SE SETEA EN 50% POR DEFECTO
+    // EL AUDIO SE SETEA EN 35% POR DEFECTO ANTES ERA 50% PERO CREO QUE ESTO ES MEJOR
     useEffect(() => {
         if (audioRef.current) {
             audioRef.current.volume = volumen;
