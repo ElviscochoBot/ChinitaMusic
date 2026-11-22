@@ -5,6 +5,7 @@ import Sidebar from './components/organisms/Sidebar.jsx';
 import Card from './components/molecules/Card.jsx';
 import './stylesheet.css';
 
+
 function CardSection({ titulo, items, onSeleccionar }) {
     return (
         <section className="card-section">
