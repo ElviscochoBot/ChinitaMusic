@@ -3,7 +3,7 @@ body {
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
-    background-color: black;
+    background-color: var(--color-bg-page);
     color: var(--color-text-primary);
     font-family: system-ui, -apple-system, sans-serif;
 }
@@ -39,9 +39,9 @@ main {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(circle at 20% 10%, rgba(138, 43, 226, 0.35), transparent 50%),
-        radial-gradient(circle at 80% 15%, rgba(0, 140, 255, 0.28), transparent 50%),
-        radial-gradient(circle at 50% 0%, rgba(255, 60, 100, 0.25), transparent 60%);
+        radial-gradient(circle at 20% 10%, var(--color-gradient-purple), transparent 50%),
+        radial-gradient(circle at 80% 15%, var(--color-gradient-blue), transparent 50%),
+        radial-gradient(circle at 50% 0%, var(--color-gradient-red), transparent 60%);
     filter: blur(60px);
     mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
@@ -58,7 +58,7 @@ main {
     gap: 16px;
     height: var(--topbar-height);
     padding: 0 12px;
-    background: rgba(3, 3, 3, 0.6);
+    background: var(--color-surface-topbar);
     backdrop-filter: blur(12px);
 }
 
@@ -89,7 +89,7 @@ main {
     font-weight: 600;
     white-space: nowrap;
     color: var(--color-text-primary);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 1px 4px var(--color-shadow-text-strong), 0 0 12px var(--color-shadow-text-soft);
 }
 
 .btn-profile {
@@ -106,7 +106,7 @@ main {
     border-radius: 50%;
     color: var(--color-text-primary);
     cursor: pointer;
-    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 1px 4px var(--color-shadow-md));
 }
 
 .btn-profile:hover {
@@ -126,8 +126,8 @@ main {
     padding: 8px 0;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 24px var(--color-shadow-sm);
 }
 
 .profile-cabecera {
@@ -149,7 +149,7 @@ main {
 .profile-cabecera-nombre {
     font-size: 14px;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--color-text-primary);
 }
 
 .profile-opcion {
@@ -168,7 +168,7 @@ main {
 }
 
 .profile-opcion:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--color-hover);
 }
 
 .usuario-pfp {
@@ -191,15 +191,15 @@ main {
     box-sizing: border-box;
     background-color: var(--color-searchbar);
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     color: var(--color-text-secondary);
     backdrop-filter: blur(8px);
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .search-bar:focus-within {
-    background-color: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.5);
+    background-color: var(--color-focus-bg);
+    border-color: var(--color-border-focus);
     color: var(--color-text-primary);
 }
 
@@ -247,7 +247,7 @@ main {
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
     transition: width 0.2s ease;
 }
 
@@ -305,15 +305,15 @@ main {
 }
 
 .sidebar-menu nav button.seleccionada {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background-color: var(--color-active);
+    color: var(--color-text-primary);
 }
 
 .sidebar-separador {
     width: 100%;
     margin: 12px 0;
     border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--color-border-subtle);
 }
 
 .sidebar-overlay {
@@ -326,15 +326,15 @@ main {
     justify-content: center;
     border: none;
     border-radius: 50%;
-    background-color: #ffffff;
-    color: #030303;
+    background-color: var(--color-btn-play-bg);
+    color: var(--color-btn-play-icon);
     cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .play-button:hover {
     transform: scale(1.08);
-    background-color: #e6e6e6;
+    background-color: var(--color-btn-play-bg-hover);
 }
 
 .play-button--md {
@@ -349,9 +349,9 @@ main {
     width: 56px;
     height: 56px;
     background: none;
-    color: #ffffff;
+    color: var(--color-btn-play-overlay-icon);
     pointer-events: none;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 2px 6px var(--color-shadow-md));
 }
 
 .play-button--overlay svg {
@@ -367,9 +367,9 @@ main {
 .chip {
     flex-shrink: 0;
     padding: 6px 14px;
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--color-hover);
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     color: var(--color-text-primary);
     font-family: inherit;
     font-size: 13px;
@@ -378,7 +378,7 @@ main {
 }
 
 .chip:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: var(--color-hover-strong);
 }
 
 .badge-explicito {
@@ -387,7 +387,7 @@ main {
     padding: 0 4px;
     background-color: var(--color-text-secondary);
     border-radius: 2px;
-    color: #030303;
+    color: var(--color-badge-text);
     font-size: 10px;
     font-weight: 700;
     line-height: 14px;
@@ -435,7 +435,7 @@ main {
 
 .featured-title {
     margin: 0;
-    color: #ffffff;
+    color: var(--color-text-primary);
     font-size: 32px;
 }
 
@@ -471,7 +471,7 @@ main {
 
 .btn-mas:hover,
 .btn-flecha:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--color-hover);
 }
 
 .featured-row {
@@ -494,7 +494,7 @@ main {
     margin: 0;
     padding-bottom: 8px;
     overflow: hidden;
-    color: #ffffff;
+    color: var(--color-text-primary);
     font-size: 30px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -506,10 +506,10 @@ main {
     padding: 12px;
     overflow-x: auto;
     overflow-y: hidden;
-    background-color: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
+    background-color: var(--color-surface-row);
+    border-radius: var(--radius-card);
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
 }
 
 .card {
@@ -568,7 +568,7 @@ main {
 
 .card-info h3 {
     margin: 0;
-    color: #ffffff;
+    color: var(--color-text-primary);
     font-size: 15px;
     font-weight: 600;
 }
@@ -593,7 +593,7 @@ main {
     padding: 0 16px;
     box-sizing: border-box;
     background-color: var(--color-surface);
-    color: #ffffff;
+    color: var(--color-text-primary);
 }
 
 .player-izq,
@@ -631,14 +631,14 @@ main {
 }
 
 .icon-button:hover {
-    color: #ffffff;
+    color: var(--color-text-primary);
 }
 
 .play-button--plain {
     width: 48px;
     height: 48px;
     background: none;
-    color: #ffffff;
+    color: var(--color-text-primary);
 }
 
 .play-button--plain:hover {
@@ -706,7 +706,7 @@ main {
 
 .barra-volumen {
     width: 90px;
-    accent-color: #ffffff;
+    accent-color: var(--color-volume-accent);
     cursor: pointer;
 }
 
@@ -725,7 +725,7 @@ main {
 
 .barra-progreso::-webkit-slider-runnable-track {
     height: 3px;
-    background: linear-gradient(to right, #ff0000 var(--progreso), rgba(255, 255, 255, 0.2) var(--progreso));
+    background: linear-gradient(to right, var(--color-progress-fill) var(--progreso), var(--color-progress-track) var(--progreso));
 }
 
 .barra-progreso::-webkit-slider-thumb {
@@ -733,7 +733,7 @@ main {
     width: 12px;
     height: 12px;
     margin-top: -4.5px;
-    background: #ff0000;
+    background: var(--color-progress-fill);
     border-radius: 50%;
     opacity: 0;
 }
@@ -744,18 +744,18 @@ main {
 
 .barra-progreso::-moz-range-track {
     height: 3px;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--color-progress-track);
 }
 
 .barra-progreso::-moz-range-progress {
     height: 3px;
-    background: #ff0000;
+    background: var(--color-progress-fill);
 }
 
 .barra-progreso::-moz-range-thumb {
     width: 12px;
     height: 12px;
-    background: #ff0000;
+    background: var(--color-progress-fill);
     border: none;
     border-radius: 50%;
     opacity: 0;
@@ -788,11 +788,11 @@ main {
         top: var(--topbar-height);
         left: 0;
         z-index: 90;
-        background-color: #0b0b0b;
+        background-color: var(--color-surface-sidebar-mobile);
     }
 
     .sidebar-menu:not(.colapsada) {
-        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.6);
+        box-shadow: 8px 0 24px var(--color-shadow-md);
     }
 
     .sidebar-overlay {
@@ -800,7 +800,7 @@ main {
         position: fixed;
         inset: var(--topbar-height) 0 var(--height-player) 0;
         z-index: 80;
-        background: rgba(0, 0, 0, 0.5);
+        background: var(--color-overlay);
     }
 
     .card-section {
