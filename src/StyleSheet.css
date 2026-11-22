@@ -161,7 +161,7 @@ main {
 .sidebar-menu {
     position: sticky;
     top: var(--topbar-height);
-    height: calc(100vh - var(--topbar-height) - var(--height-player));
+    height: calc(100vh - var(--topbar-height) - var(--height-player) - 16px);
     width: var(--sidebar-w);
     flex-shrink: 0;
     overflow-x: hidden;
@@ -169,7 +169,7 @@ main {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
     transition: width 0.2s ease;
-    padding-bottom: 12px;
+    padding-top: 12px;
 }
 
 .sidebar-menu.colapsada {
@@ -324,7 +324,7 @@ main {
     border-radius: 8px;
     display: flex;
     flex-direction: row;
-    gap: 10px;
+    gap: 6px;
     overflow-x: auto; 
     overflow-y: hidden;
     scrollbar-width: thin; 
@@ -559,7 +559,7 @@ main {
     }
 
     main {
-        padding-left: 0;
+        padding-left: 10px;
     }
 
     .card-section {
