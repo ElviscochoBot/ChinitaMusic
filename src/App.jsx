@@ -180,7 +180,7 @@ export default function App() {
                     />
                     <div>
                         <h4 id="player-titulo">
-                            {cancionActual ? cancionActual.titulo : 'Selecciona una canción'}
+                            {cancionActual ? cancionActual.titulo : 'Elige una canción'}
                         </h4>
                         <p id="player-artista">
                             {cancionActual ? cancionActual.artista : '---'}
