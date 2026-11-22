@@ -34,7 +34,10 @@ export default function Sidebar({ colapsada, pantallaActiva, onCambiarPantalla, 
             <hr className="sidebar-separador" />
 
             {isLoggedIn && (
+                
                 <div className="sidebar-personalized">
+
+                    {() => onCambiarPantalla('inicio')}
 
                     <button className="btn-nueva-playlist">
                         <Plus size={20} />

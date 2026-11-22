@@ -1,3 +1,40 @@
+export const MOODS = [
+    'Relajación', 'Actívate', 'Triste', 'Sueño', 'Romance',
+    'Fiesta', 'Viaje diario', 'Para sentirte bien', 'Entrenamiento', 'Concentración',
+];
+
+export const VOLVER_A_ESCUCHAR = {
+    titulo: 'Volver a escuchar',
+    items: [
+        {
+            id: 101, formato: 'playlist', tipo: 'Playlist',
+            titulo: 'Estudio Masivo', subtitulo: 'Claudia Cortés • 192 pistas',
+            imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3',
+            imagenes: ['/everscape.png', '/AfterHours-TheWeeknd.png', '/Darling, I Tyler, The Creator.png', '/everscape.png'],
+        },
+        {
+            id: 102, formato: 'video', tipo: 'Video',
+            titulo: 'Everscape', subtitulo: 'Millsage • 2.6 M de vistas',
+            imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3',
+        },
+        {
+            id: 103, formato: 'video', tipo: 'Video',
+            titulo: 'Darling, I', subtitulo: 'Tyler, The Creator • 266 M de vistas',
+            imagen: '/Darling, I Tyler, The Creator.png', audio: '/Darling, I Tyler, The Creator.mp3',
+        },
+        {
+            id: 104, formato: 'cuadrada', tipo: 'Canción', explicito: true,
+            titulo: 'In Your Eyes', subtitulo: 'The Weeknd',
+            imagen: '/AfterHours-TheWeeknd.png',
+        },
+        {
+            id: 105, formato: 'cuadrada', tipo: 'EP',
+            titulo: 'Home', subtitulo: 'Edith Whiskers',
+            imagen: '/Darling, I Tyler, The Creator.png', audio: '/Darling, I Tyler, The Creator.mp3',
+        },
+    ],
+};
+
 export const SECCIONES_INICIO = [
     {
         id: 'recientes',
@@ -100,24 +137,6 @@ export const BIBLIOTECA = [
 
 ]
 
-export const CANCIONES = [
-    {
-        id: 1,
-        seccion: 'explorar',
-        titulo: 'Everscape',
-        artista: 'Millsage',
-        imagen: '/everscape.png',
-        audio: '/Millsage-Everscape.mp3',
-    },
-    {
-        id: 2,
-        seccion: 'explorar',
-        titulo: 'In Your Eyes',
-        artista: 'The Weeknd',
-        imagen: '/AfterHours-TheWeeknd.png',
-        audio: '/InYourEyes-TheWeeknd.mp3',
-    },
-];
 
 export const PLAYLISTS_USUARIO = [
     { id: 1, titulo: 'Estudio Masivo' },

@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import {ChevronLeft } from 'lucide-react';
 import './styles/tokens.css';
-import { SECCIONES_INICIO, PLAYLISTS_USUARIO, SECCIONES_EXPLORAR } from './data/mockData.js';
+import { SECCIONES_INICIO, PLAYLISTS_USUARIO, SECCIONES_EXPLORAR, VOLVER_A_ESCUCHAR, MOODS } from './data/mockData.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
 import Navbar from './components/organisms/Navbar.jsx';
 import Card from './components/molecules/Card.jsx';
+import FeaturedSection from './components/organisms/FeaturedSection.jsx';
 import './stylesheet.css';
 
 
@@ -127,6 +128,15 @@ export default function App() {
                 <main>
                     {/* Reemplacé el "Explorar" que tenias escrito por un mapeo que automaticamente hace todas las secciones en Inicio, todo lo saco de mockData.js*/}
                     <section id="inicio" className={`pantalla ${pantallaActiva === 'inicio' ? 'seleccionada' : ''}`}>
+
+                        <FeaturedSection
+                            data={isLoggedIn ? VOLVER_A_ESCUCHAR : { ...VOLVER_A_ESCUCHAR, titulo: 'Descubre música' }}
+                            moods={MOODS}
+                            personalizada={isLoggedIn}
+                            usuario={{ nombre: 'Claudia Cortés', avatar: '/HOTARU-CHAN.png' }}
+                            onReproducir={reproducirCancion}
+                        />
+
                         {SECCIONES_INICIO.filter((o) => isLoggedIn || !o.requiereSesion).map((seccion) => (
                                 <CardSection key={seccion.id} titulo={seccion.titulo} items={seccion.items} onSeleccionar={reproducirCancion} />
                             ))}
