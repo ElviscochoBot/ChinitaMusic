@@ -22,7 +22,9 @@ function CardSection({ titulo, items, onSeleccionar }) {
 }
 
 export default function App() {
-    const [sidebarColapsada, setSidebarColapsada] = useState(false);
+    const [sidebarColapsada, setSidebarColapsada] = useState(
+        () => window.matchMedia('(max-width: 768px)').matches
+    );
     const [isLoggedIn, setIsLoggedIn] = useState(true);
     const [pantallaActiva, setPantallaActiva] = useState('inicio');
     const [cancionActual, setCancionActual] = useState(null);
@@ -106,6 +108,13 @@ export default function App() {
 
             <div className="layout">
                 <div className="fondo-gradiente"></div>
+
+                {!sidebarColapsada && (
+                    <div
+                        className="sidebar-overlay"
+                        onClick={() => setSidebarColapsada(true)}
+                    />
+                )}
 
                 <Sidebar
                     colapsada={sidebarColapsada}

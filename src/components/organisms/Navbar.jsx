@@ -1,4 +1,5 @@
 import { Menu, CircleUserRound } from 'lucide-react';
+import Searchbar from '../molecules/SearchBar';
 
 export default function Navbar({ isLoggedIn, setSidebarColapsada, setIsLoggedIn }) {
     return (
@@ -7,8 +8,11 @@ export default function Navbar({ isLoggedIn, setSidebarColapsada, setIsLoggedIn 
                 <Menu size={20} />
             </button>
             <picture className="style-scope ytmusic-logo">
-                <img className="logo" alt="" src="/on_platform_logo_dark.svg"/>
+                <img className="logo" alt="logo" src="/on_platform_logo_dark.svg"/>
             </picture>
+
+            <Searchbar />
+
             <div className="perfil-grupo">
                 {isLoggedIn && <span className="perfil-nombre">Claudia Cortes</span>}
 

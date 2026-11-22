@@ -18,8 +18,8 @@ main {
 
 .topbar {
     /* No se si queda mejor con o sin background al barro */
-    /* background-color: var(--color-bg-base); */
-    background: none;
+    background: rgba(3, 3, 3, 0.6);
+    backdrop-filter: blur(12px);
     position: fixed;
     top: 0;
     left: 0;
@@ -78,10 +78,72 @@ main {
     opacity: 0.75;
 }
 
+.search-bar {
+    flex: 1;
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    background-color: var(--color-searchbar);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.search-bar:focus-within {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--color-text-primary);
+}
+
+.search-icono {
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text-primary);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.search-input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.search-limpiar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.search-limpiar:hover {
+    color: var(--color-text-primary);
+}
+
 .layout {
     display: flex;
     padding-bottom: var(--height-player);
     min-height: 100vh;
+}
+
+.sidebar-overlay {
+    display: none;
 }
 
 .btn-sidebar {
@@ -242,7 +304,7 @@ main {
     min-width: 0;
     width: auto;
     background-color: transparent;
-    padding: 12px;
+    padding: 24px 12px;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
@@ -273,7 +335,7 @@ main {
 .card {
     flex: 0 0 180px;
     padding: 0 10px;
-    align-content: center;
+    align-content: flex-start;
 }
 
 .card h3 {
@@ -450,4 +512,133 @@ main {
 .usuario-plan {
     font-size: 11px;
     color: rgba(255, 255, 255, 0.55);
+}
+
+/* Media queries con ayuda de AI */
+/* ---------- Tablet (≤ 900px) ---------- */
+@media (max-width: 900px) {
+    .control-volumen {
+        display: none;
+    }
+
+    .cancion-actual {
+        width: 180px;
+    }
+
+    .perfil-nombre {
+        display: none;
+    }
+}
+
+/* ---------- Móvil grande / tablet pequeña (≤ 768px) ---------- */
+@media (max-width: 768px) {
+    /* El sidebar pasa a flotar sobre el contenido y siempre deja libre el modo mini */
+    .layout {
+        padding-left: var(--sidebar-w-mini);
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: var(--topbar-height) 0 var(--height-player) 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 80;
+    }
+
+    .sidebar-menu {
+        position: fixed;
+        left: 0;
+        top: var(--topbar-height);
+        z-index: 90;
+        background-color: #0b0b0b;
+    }
+
+    .sidebar-menu:not(.colapsada) {
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    main {
+        padding-left: 0;
+    }
+
+    .card-section {
+        padding: 8px 4px;
+    }
+
+    .card-section h2 {
+        font-size: 24px;
+    }
+}
+
+/* ---------- Móvil (≤ 600px) ---------- */
+@media (max-width: 600px) {
+    .topbar {
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    .logo {
+        height: 32px;
+    }
+
+    .search-bar {
+        height: 36px;
+        padding: 0 10px;
+    }
+
+    .search-input {
+        font-size: 14px;
+    }
+
+    .card {
+        flex: 0 0 140px;
+    }
+
+    .card-section h2 {
+        font-size: 20px;
+    }
+
+    .player {
+    gap: 8px;
+    padding: 0 8px;
+    overflow: hidden;
+}
+
+.player > div:first-child {
+    flex-shrink: 0;
+}
+
+.cancion-actual {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    gap: 10px;
+}
+
+.cancion-actual > div {
+    min-width: 0;
+}
+
+.cancion-actual h4,
+.cancion-actual p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* En móvil se oculta la barra completa: solo queda play + canción */
+.controles-player {
+    display: none;
+}
+}
+
+/* ---------- Móvil pequeño (≤ 400px) ---------- */
+@media (max-width: 400px) {
+    .logo {
+        display: none;
+    }
+
+    .controles-player {
+        display: none;
+    }
 }

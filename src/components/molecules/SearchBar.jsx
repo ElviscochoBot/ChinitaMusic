@@ -1,28 +1,37 @@
-export default function SearchBar({ icon}) {
+import { useState } from 'react';
+import { Search, X } from 'lucide-react';
+
+export default function Searchbar({ onBuscar }) {
+    const [texto, setTexto] = useState('');
+
+    const enviar = (e) => {
+        e.preventDefault();
+        if (texto.trim()) onBuscar?.(texto.trim());
+    };
+
     return (
-        <div className="search-bar">
-            <div className="div-icono">
-                <img src="/ytmusic_logo.png" alt="Logo" className="icon" />
-            </div>
+        <form className="search-bar" role="search" onSubmit={enviar}>
+            <Search size={20} className="search-icono" />
 
-            <div className="usuario-widget">
-                <img src="/HOTARU-CHAN.png" alt="Foto de perfil" className="usuario-pfp" />
-                <div className="usuario-datos">
-                    <span className="usuario-nombre">Claudia Cortes</span>
-                    <span className="usuario-plan">YouTube Music</span>
-                </div>
-            </div>
+            <input
+                type="text"
+                className="search-input"
+                placeholder="Buscar canciones, álbumes, artistas"
+                value={texto}
+                onChange={(e) => setTexto(e.target.value)}
+                aria-label="Buscar"
+            />
 
-            {opciones.map((opcion) => (
-                <div key={opcion.id}>
-                    <button
-                        className={pantallaActiva === opcion.id ? 'seleccionada' : ''}
-                        onClick={() => onCambiarPantalla(opcion.id)}
-                    >
-                        {opcion.label}
-                    </button>
-                </div>
-            ))}
-        </div>
+            {texto && (
+                <button
+                    type="button"
+                    className="search-limpiar"
+                    onClick={() => setTexto('')}
+                    aria-label="Limpiar búsqueda"
+                >
+                    <X size={18} />
+                </button>
+            )}
+        </form>
     );
 }
