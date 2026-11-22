@@ -1,16 +1,20 @@
 import { useState, useRef, useEffect } from 'react';
 import './styles/tokens.css';
-import CANCIONES from './data/mockData.js'
+import { SECCIONES_INICIO } from './data/mockData.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
+import Card from './components/molecules/Card.jsx';
 import './stylesheet.css';
 
-function TarjetaCancion({ cancion, onSeleccionar }) {
+function CardSection({ titulo, items, onSeleccionar }) {
     return (
-        <div className="tarjeta-cancion" onClick={() => onSeleccionar(cancion)}>
-            <img src={cancion.imagen} alt={cancion.titulo} />
-            <h3 title={cancion.titulo}>{cancion.titulo}</h3>
-            <p title={cancion.artista}>{cancion.artista}</p>
-        </div>
+        <section className="card-section">
+            <h2>{titulo}</h2>
+            <div className="card-row">
+                {items.map((item) => (
+                    <Card key={item.id} item={item} onClick={onSeleccionar} />
+                ))}
+            </div>
+        </section>
     );
 }
 
@@ -104,17 +108,12 @@ export default function App() {
                         <h1>Inicio</h1>
                     </section>
 
+                    {/* Reemplacé el "Explorar" que tenias escrito por un mapeo a */}
                     <section id="explorar" className={`pantalla ${pantallaActiva === 'explorar' ? 'seleccionada' : ''}`}>
-                        <h1>Explorar</h1>
-                        <div id="canciones-explorar" className="grid-canciones">
-                            {CANCIONES.filter((cancion) => cancion.seccion === 'explorar').map((cancion) => (//LA FUNCION FILTER HACE QUE UNICAMENTE SE AGREGUEN LAS CANCIONES QUE TIENEN EL ID DE CONTAINER DE EXPLORAR
-                                <TarjetaCancion//LA FUNCION MAP CREA LAS TARJETAS DINAMICAMENTE HASTA QUE TODAS CON LA PROPIEDAD FILTRADA SEAN CREADAS
-                                    key={cancion.id}//ES IGUAL A UN FOR LOOP
-                                    cancion={cancion}//Y LUEGO INGRESAMOS LOS DATOS OBTENIDOS DE CADA CANCION FILTRADA EN LAS TARJETAS
-                                    onSeleccionar={reproducirCancion}
-                                />
+                         
+                        {SECCIONES_INICIO.map((seccion) => (
+                                <CardSection key={seccion.id} titulo={seccion.titulo} items={seccion.items} onSeleccionar={reproducirCancion} />
                             ))}
-                        </div>
                     </section>
 
                     <section id="biblioteca" className={`pantalla ${pantallaActiva === 'biblioteca' ? 'seleccionada' : ''}`}>
