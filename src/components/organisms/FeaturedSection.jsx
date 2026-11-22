@@ -41,7 +41,7 @@ export default function FeaturedSection({ data, moods, personalizada, usuario, o
 
             <div className="featured-row" ref={filaRef}>
                 {data.items.map((item) => (
-                    <Card key={item.id} item={item} onPlay={onReproducir} />
+                    <Card key={item.id} item={item} onClick={onReproducir} />
                 ))}
             </div>
         </section>
