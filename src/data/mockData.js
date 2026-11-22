@@ -102,7 +102,7 @@ export const CANCIONES = [
         titulo: 'Everscape',
         artista: 'Millsage',
         imagen: '/everscape.png',
-        audio: '/Millsage-Everscape.mp3',
+        audio: '/Millsage-Everscape.mp3',//ME ENCANTA EVERSCAPE ME ENCANTA MILLSAGE
     },
     {
         id: 2,

@@ -30,6 +30,7 @@ export default function App() {
     const [tiempoActual, setTiempoActual] = useState(0);
     const [duracion, setDuracion] = useState(0);
     const [volumen, setVolumen] = useState(0.5);
+    const [historial, setHistorial] = useState([]);
 
     const audioRef = useRef(null);
 
@@ -57,6 +58,11 @@ export default function App() {
     const reproducirCancion = (cancion) => {
         setCancionActual(cancion);
         setReproduciendo(true);
+        setHistorial((prevHistorial) => {
+            const sinDuplicados = prevHistorial.filter((item) => item.id !== cancion.id);
+            return [cancion, ...sinDuplicados];
+        });
+
         setTimeout(() => {
             if (audioRef.current) {
                 audioRef.current.play();
@@ -129,7 +135,16 @@ export default function App() {
                     </section>
 
                     <section id="historial" className={`pantalla ${pantallaActiva === 'historial' ? 'seleccionada' : ''}`}>
-                        <h1>Historial</h1>
+                        {historial.length > 0 ? (
+                            <CardSection
+                                titulo="Escuchado recientemente"
+                                items={historial}
+                                onSeleccionar={reproducirCancion}//SE CREA EL HISTORIAL, SI NO HAY NADA EN EL HISTORIAL, SE MUESTRA EL TEXTO 'HISTORIAL VACIO'
+                            />
+                        ) : (
+                            <h1>Historial vacío</h1>
+                        )}
+
                     </section>
 
                     <section id="playlists" className={`pantalla ${pantallaActiva === 'playlists' ? 'seleccionada' : ''}`}>
