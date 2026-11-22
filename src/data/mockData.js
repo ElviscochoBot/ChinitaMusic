@@ -3,12 +3,18 @@ export const SECCIONES_INICIO = [
         id: 'recientes',
         titulo: 'Escuchado recientemente',
         items: [
-            { id: 1, tipo: 'Cancion', titulo: 'Everscape', subtitulo: 'Millsage', imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3' },
-            { id: 2, tipo: 'Cancion', titulo: 'In Your Eyes', subtitulo: 'The Weeknd', imagen: '/AfterHours-TheWeeknd.png'},
-            { id: 3, tipo: 'Cancion', titulo: 'Darling, I', subtitulo: 'Tyler, The Creator', imagen: '/Darling, I Tyler, The Creator.png', audio: '/Darling, I Tyler, The Creator.mp3'},
-            { id: 4, tipo: 'Cancion', titulo: 'BOKeTE', subtitulo: 'Bad Bunny', imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3' },
-            { id: 5, tipo: 'Cancion', titulo: 'Fourth of July', subtitulo: 'Sufjan Stevens', imagen: '/AfterHours-TheWeeknd.png'},
-            { id: 6, tipo: 'Cancion', titulo: 'Home', subtitulo: 'Edith Whiskers', imagen: '/Darling, I Tyler, The Creator.png', audio: '/Darling, I Tyler, The Creator.mp3'},
+            { id: 1, tipo: 'Cancion', titulo: 'Everscape', subtitulo: 'Millsage', imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3' },//ME ENCANTA EVERSCAPE ME ENCANTA MILLSAGE
+            { id: 2, tipo: 'Cancion', titulo: 'Crowd Surf Rider', subtitulo: 'Paleneo', imagen: '/Paleneo-Fortissimo.png', audio: '/Paleneo-CrowdSurfRider.mp3' },
+            { id: 3, tipo: 'Cancion', titulo: 'Darling, I', subtitulo: 'Tyler, The Creator', imagen: '/Darling, I Tyler, The Creator.png', audio: '/Darling, I Tyler, The Creator.mp3' },
+            { id: 4, tipo: 'Cancion', titulo: 'あなた', subtitulo: 'Exist † trace', imagen: '/ExistTrace-VIRGIN.png', audio: '/ExistTrace-Anata.mp3' },
+            { id: 5, tipo: 'Cancion', titulo: 'BOKeTE', subtitulo: 'Bad Bunny', imagen: '/BadBunny-DeBiTiRARMaSFOToS.png', audio: '/BADBUNNY-BOKeTE.mp3' },
+            { id: 6, tipo: 'Cancion', titulo: 'Yukiko-san', subtitulo: 'Midori', imagen: '/Midori-YukikoSan.png', audio: '/Midori-YukikoSan.mp3' },
+            { id: 6, tipo: 'Cancion', titulo: 'Sophie', subtitulo: 'Ave Mujica', imagen: '/AveMujica-Sophie.png', audio: '/AveMujica-Sophie.mp3' },
+            { id: 7, tipo: 'Cancion', titulo: 'Fourth of July', subtitulo: 'Sufjan Stevens', imagen: '/SufjanStevens-Carrie&Lowell.png', audio: '/SufjanStevens-FourthOfJuly.mp3'},
+            { id: 8, tipo: 'Cancion', titulo: 'Home', subtitulo: 'Edith Whiskers', imagen: '/EdithWhiskers-HOME.png', audio: '/EdithWhiskers-HOME.mp3' },
+            { id: 9, tipo: 'Cancion', titulo: 'KICKBACK', subtitulo: 'Kenshi Yonezu', imagen: '/KenshiYonezu-KICKBACK.png', audio: '/KenshiYonezu-KICKBACK.mp3' },
+            { id: 10, tipo: 'Cancion', titulo: 'In Your Eyes', subtitulo: 'The Weeknd', imagen: '/AfterHours-TheWeeknd.png', audio: 'InYourEyes-TheWeeknd.mp3' },
+
         ],
         requiereSesion: true
     },
@@ -102,7 +108,7 @@ export const CANCIONES = [
         titulo: 'Everscape',
         artista: 'Millsage',
         imagen: '/everscape.png',
-        audio: '/Millsage-Everscape.mp3',//ME ENCANTA EVERSCAPE ME ENCANTA MILLSAGE
+        audio: '/Millsage-Everscape.mp3',
     },
     {
         id: 2,
