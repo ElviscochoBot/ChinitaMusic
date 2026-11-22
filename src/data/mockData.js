@@ -204,7 +204,33 @@ export const SECCIONES_EXPLORAR = [
     },
 ];
 
-export const BIBLIOTECA = [];
+export const BIBLIOTECA = [
+    {
+        id: 'favoritas',
+        titulo: 'Tus canciones que te gustan',
+        items: [
+            CANCIONES.everscape,
+            CANCIONES.inYourEyes,
+            CANCIONES.darlingI,
+            CANCIONES.kickback,
+            CANCIONES.sophie,
+            CANCIONES.home,
+        ],
+        requiereSesion: true,
+    },
+    {
+        id: 'guardadas',
+        titulo: 'Guardado para escuchar después',
+        items: [
+            CANCIONES.fourthOfJuly,
+            CANCIONES.anata,
+            CANCIONES.yukikoSan,
+            CANCIONES.crowdSurfRider,
+            CANCIONES.bokete,
+        ],
+        requiereSesion: true,
+    },
+];
 
 export const PLAYLISTS_USUARIO = [
     { id: 1, titulo: 'Estudio Masivo' },

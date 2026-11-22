@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './styles/tokens.css';
 import {
     SECCIONES_INICIO, SECCIONES_EXPLORAR, PLAYLISTS_USUARIO,
-    VOLVER_A_ESCUCHAR, MOODS, USUARIO,
+    VOLVER_A_ESCUCHAR, MOODS, USUARIO, BIBLIOTECA,
 } from './data/mockData.js';
 import useAudioPlayer from './hooks/useAudioPlayer.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
@@ -75,6 +75,13 @@ export default function App() {
 
                     <section id="biblioteca" className={`pantalla ${pantallaActiva === 'biblioteca' ? 'seleccionada' : ''}`}>
                         <h1>Biblioteca</h1>
+                        {visibles(BIBLIOTECA).length > 0 ? (
+                            visibles(BIBLIOTECA).map((s) => (
+                                <CardSection key={s.id} titulo={s.titulo} items={s.items} onSeleccionar={player.reproducirCancion} />
+                            ))
+                        ) : (
+                            <h1>Biblioteca</h1>
+                        )}
                     </section>
 
                     <section id="historial" className={`pantalla ${pantallaActiva === 'historial' ? 'seleccionada' : ''}`}>
