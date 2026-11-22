@@ -1,32 +1,32 @@
-import { Menu, CircleUserRound } from 'lucide-react';
-import Searchbar from '../molecules/SearchBar';
+import { Menu } from 'lucide-react';
+import SearchBar from '../molecules/SearchBar.jsx';
+import ProfileMenu from '../molecules/ProfileMenu.jsx';
 
-export default function Navbar({ isLoggedIn, setSidebarColapsada, onAlternarSesion }) {
+export default function Navbar({ isLoggedIn, usuario, setSidebarColapsada, onAlternarSesion }) {
     return (
         <header className="topbar">
-            <button className="btn-sidebar" onClick={() => setSidebarColapsada(v => !v)}>
+            <button
+                type="button"
+                className="btn-sidebar"
+                onClick={() => setSidebarColapsada((v) => !v)}
+                aria-label="Mostrar u ocultar menú"
+            >
                 <Menu size={20} />
             </button>
-            <picture className="style-scope ytmusic-logo">
-                <img className="logo" alt="logo" src="/on_platform_logo_dark.svg"/>
+
+            <picture>
+                <img className="logo" alt="YouTube Music" src="/on_platform_logo_dark.svg" />
             </picture>
 
-            <Searchbar />
+            <SearchBar />
 
             <div className="perfil-grupo">
-                {isLoggedIn && <span className="perfil-nombre">Claudia Cortes</span>}
-
-                <button
-                    className="btn-profile"
-                    onClick={onAlternarSesion}
-                    aria-label={isLoggedIn ? 'Cerrar sesión' : 'Iniciar sesión'}
-                >
-                    {isLoggedIn ? (
-                        <img className="usuario-pfp" src="/HOTARU-CHAN.png" alt="Foto de perfil" />
-                    ) : (
-                        <CircleUserRound size={36} />
-                    )}
-                </button>
+                {isLoggedIn && <span className="perfil-nombre">{usuario.nombre}</span>}
+                <ProfileMenu
+                    isLoggedIn={isLoggedIn}
+                    usuario={usuario}
+                    onAlternarSesion={onAlternarSesion}
+                />
             </div>
         </header>
     );

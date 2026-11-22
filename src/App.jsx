@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './styles/tokens.css';
 import {
     SECCIONES_INICIO, SECCIONES_EXPLORAR, PLAYLISTS_USUARIO,
-    VOLVER_A_ESCUCHAR, MOODS,
+    VOLVER_A_ESCUCHAR, MOODS, USUARIO,
 } from './data/mockData.js';
 import useAudioPlayer from './hooks/useAudioPlayer.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
@@ -33,6 +33,7 @@ export default function App() {
         <>
             <Navbar
                 isLoggedIn={isLoggedIn}
+                usuario={USUARIO}
                 setSidebarColapsada={setSidebarColapsada}
                 onAlternarSesion={alternarSesion}
             />
@@ -58,7 +59,7 @@ export default function App() {
                             data={isLoggedIn ? VOLVER_A_ESCUCHAR : { ...VOLVER_A_ESCUCHAR, titulo: 'Descubre música' }}
                             moods={MOODS}
                             personalizada={isLoggedIn}
-                            usuario={{ nombre: 'Claudia Cortés', avatar: '/HOTARU-CHAN.png' }}
+                            usuario={USUARIO}
                             onReproducir={player.reproducirCancion}
                         />
                         {visibles(SECCIONES_INICIO).map((s) => (

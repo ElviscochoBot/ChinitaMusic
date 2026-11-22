@@ -1,3 +1,8 @@
+export const USUARIO = {
+    nombre: 'Claudia Cortés',
+    avatar: '/HOTARU-CHAN.png',
+};
+
 export const MOODS = [
     'Relajación', 'Actívate', 'Triste', 'Sueño', 'Romance',
     'Fiesta', 'Viaje diario', 'Para sentirte bien', 'Entrenamiento', 'Concentración',
