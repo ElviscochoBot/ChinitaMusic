@@ -12,7 +12,7 @@ export default function Sidebar({ colapsada, pantallaActiva, onCambiarPantalla, 
     const opcionesVisibles = OPCIONES.filter((o) => isLoggedIn || !o.requiereSesion);
 
     return (
-        <div className={`sidebar-menu ${colapsada ? 'colapsada' : ''}`}>
+        <aside className={`sidebar-menu ${colapsada ? 'colapsada' : ''}`}>
 
             <nav>
                 {opcionesVisibles.map((opcion) => {
@@ -24,7 +24,7 @@ export default function Sidebar({ colapsada, pantallaActiva, onCambiarPantalla, 
                                 onClick={() => onCambiarPantalla(opcion.id)}
                             >
                                 <Icono size={20}/>
-                                <span>{'ㅤ'}{opcion.label}</span>
+                                <span>{opcion.label}</span>
                             </button>
                         </div>
                     );
@@ -49,6 +49,6 @@ export default function Sidebar({ colapsada, pantallaActiva, onCambiarPantalla, 
                     ))}
                 </div>
             )}
-        </div>
+        </aside>
     );
 }

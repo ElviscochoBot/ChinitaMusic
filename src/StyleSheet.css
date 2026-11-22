@@ -55,12 +55,15 @@ main {
 .sidebar-menu {
     position: sticky;
     top: var(--topbar-height);
-    height: calc(100vh - var(--topbar-height));
+    height: calc(100vh - var(--topbar-height) - var(--height-player));
     width: var(--sidebar-w);
     flex-shrink: 0;
     overflow-x: hidden;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
     transition: width 0.2s ease;
+    padding-bottom: 12px;
 }
 
 .sidebar-menu.colapsada {
@@ -82,8 +85,10 @@ main {
 }
 
 .sidebar-menu > nav > div > button {
+    display: flex;
     width: 100%;
     align-items: center;
+    gap: 16px;
     padding: 12px 16px;
     background-color: transparent;
     color: var(--color-text-primary);
@@ -137,7 +142,7 @@ main {
     margin: 12px 0;
 }
 .fondo-gradiente {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -156,7 +161,7 @@ main {
     color: var(--color-text-primary);
 }
 
-.sidebar-menu > div > button.seleccionada {
+.sidebar-menu > nav > div > button.seleccionada {
     background-color: rgba(255, 255, 255, 0.12);
     color: #ffffff;
     font-weight: 600;
@@ -220,7 +225,7 @@ main {
     width: 180px;
     align-content: center;
     
-    padding-right: 20px;
+    padding: 0px 10px;
 }
 
 .card h3 {
@@ -279,10 +284,10 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
-    box-sizing: border-box;
+    padding: 0 12px;
     z-index: 100;
     color: #ffffff;
+    gap: 16px;
 }
 
 .cancion-actual {

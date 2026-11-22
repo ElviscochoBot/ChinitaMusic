@@ -90,18 +90,19 @@ export default function App() {
 
     return (
         <>
-            <div className="fondo-gradiente"></div>
 
             <header className="topbar">
                 <button className="btn-sidebar" onClick={() => setSidebarColapsada(v => !v)}>
                     <Menu size={20} />
                 </button>
-                <picture class="style-scope ytmusic-logo">
-                    <img class="logo style-scope ytmusic-logo" alt="" src="//music.youtube.com/img/on_platform_logo_dark.svg"></img>
+                <picture className="style-scope ytmusic-logo">
+                    <img className="logo style-scope ytmusic-logo" alt="" src="//music.youtube.com/img/on_platform_logo_dark.svg"></img>
                 </picture>
             </header>
 
             <div className="layout">
+                <div className="fondo-gradiente"></div>
+
                 <Sidebar
                     colapsada={sidebarColapsada}
                     pantallaActiva={pantallaActiva}

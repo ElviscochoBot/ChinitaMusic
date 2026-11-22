@@ -115,4 +115,9 @@ export const PLAYLISTS_USUARIO = [
     { id: 2, titulo: '2026' },
     { id: 3, titulo: 'Amor' },
     { id: 4, titulo: 'Bachata' },
+    { id: 6, titulo: 'Bad Bunny Temazos' },
+    { id: 7, titulo: 'Schlafen' },
+    { id: 8, titulo: 'RECAP 2025' },
+    { id: 9, titulo: 'Tainy' },
+    { id: 10, titulo: 'Triste' },
 ];
