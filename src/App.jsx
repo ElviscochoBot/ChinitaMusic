@@ -8,7 +8,7 @@ import './stylesheet.css';
 function CardSection({ titulo, items, onSeleccionar }) {
     return (
         <section className="card-section">
-            <h2>{titulo}</h2>
+            <h2 className="row-title">{titulo}</h2>
             <div className="card-row">
                 {items.map((item) => (
                     <Card key={item.id} item={item} onClick={onSeleccionar} />
@@ -104,16 +104,16 @@ export default function App() {
                 />
 
                 <main>
+                    {/* Reemplacé el "Explorar" que tenias escrito por un mapeo que automaticamente hace todas las secciones en Inicio, todo lo saco de mockData.js*/}
                     <section id="inicio" className={`pantalla ${pantallaActiva === 'inicio' ? 'seleccionada' : ''}`}>
-                        <h1>Inicio</h1>
-                    </section>
-
-                    {/* Reemplacé el "Explorar" que tenias escrito por un mapeo a */}
-                    <section id="explorar" className={`pantalla ${pantallaActiva === 'explorar' ? 'seleccionada' : ''}`}>
-                         
                         {SECCIONES_INICIO.map((seccion) => (
                                 <CardSection key={seccion.id} titulo={seccion.titulo} items={seccion.items} onSeleccionar={reproducirCancion} />
                             ))}
+                    </section>
+                    
+                    <section id="explorar" className={`pantalla ${pantallaActiva === 'explorar' ? 'seleccionada' : ''}`}>
+                         
+                        
                     </section>
 
                     <section id="biblioteca" className={`pantalla ${pantallaActiva === 'biblioteca' ? 'seleccionada' : ''}`}>

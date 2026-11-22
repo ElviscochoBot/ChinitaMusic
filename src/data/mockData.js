@@ -3,27 +3,44 @@ export const SECCIONES_INICIO = [
         id: 'recientes',
         titulo: 'Escuchado recientemente',
         items: [
-            { id: 1, tipo: 'cancion', titulo: 'Everscape', subtitulo: 'Millsage', imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3' },
-            { id: 2, tipo: 'album', titulo: 'After Hours', subtitulo: 'The Weeknd', imagen: '/AfterHours-TheWeeknd.png', audio: '/Millsage-Everscape.mp3'},
+            { id: 1, tipo: 'Cancion', titulo: 'Everscape', subtitulo: 'Millsage', imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3' },
+            { id: 2, tipo: 'Album', titulo: 'After Hours', subtitulo: 'The Weeknd', imagen: '/AfterHours-TheWeeknd.png'},
+            { id: 3, tipo: 'Cancion', titulo: 'Darling, I', subtitulo: 'Tyler, The Creator', imagen: '/Darling, I Tyler, The Creator.png', audio: '/Darling, I Tyler, The Creator.mp3'},
         ],
     },
     { id: 'mixes', titulo: 'Tus mixes', items: [ 
         /* ... */ 
     
-    ] },
+        ] 
+    },
     { id: 'recomendaciones', titulo: 'Recomendaciones para ti', items: [ 
         /* ... */ 
     
-    ] },
+        ]   
+    },
     { id: 'exitos', titulo: 'Éxitos del momento', items: [ 
         /* ... */
     
-    ] },
+        ]
+    },
     { id: 'nuevos', titulo: 'Nuevos lanzamientos', items: [ 
         /* ... */ 
     
-    ] },
+        ] 
+    },
 ];
+
+export const SECCIONES_EXPLORAR = [
+    {
+        id: 'recientes',
+        titulo: 'Escuchado recientemente',
+        items: [
+            { id: 1, tipo: 'Cancion', titulo: 'Everscape', subtitulo: 'Millsage', imagen: '/everscape.png', audio: '/Millsage-Everscape.mp3' },
+            { id: 2, tipo: 'Album', titulo: 'After Hours', subtitulo: 'The Weeknd', imagen: '/AfterHours-TheWeeknd.png'},
+            { id: 3, tipo: 'Cancion', titulo: 'Darling, I', subtitulo: 'Tyler, The Creator', imagen: '/Darling, I Tyler, The Creator.png', audio: '/Darling, I Tyler, The Creator.mp3'},
+        ],
+    },
+]
 
 export const CANCIONES = [
     {

@@ -113,14 +113,44 @@ main {
 }
 
 .card-section {
-    width: 180px;
-    background-color: rgba(255, 255, 255, 0.05);
+    width: auto;
+    background-color: transparent;
     padding: 12px;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     transition: background-color 0.2s ease;
+}
+
+.row-title {
+    padding-bottom: 10px;
+}
+
+.card-row {
+    width: auto;
+    height: min-content;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.card {
+    width: 180px;
+    padding-right: 20px;
+}
+
+.card h3 {
+    padding-top: 10px;
+}
+
+.card p {
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
 
     .card-section:hover {
@@ -138,6 +168,15 @@ main {
         margin: 0;
         font-size: 15px;
         font-weight: 500;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .card-section h2 {
+        margin: 0;
+        font-size: 30px;
         color: #ffffff;
         white-space: nowrap;
         overflow: hidden;
