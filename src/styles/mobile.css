@@ -1,0 +1,81 @@
+/* Diseño para celular. No afecta a la computadora. */
+@media (max-width: 600px) {
+    :root {
+        --height-nav: 56px;
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Barra superior: logo, búsqueda y foto sin salirse de la pantalla */
+    .btn-sidebar { display: none; }
+    .logo { height: 28px; }
+    .search-bar { min-width: 0; }
+    .search-input { font-size: 16px; } /* evita el zoom de iPhone */
+    .perfil-grupo { flex-shrink: 0; }
+
+    /* El menú lateral pasa a ser una barra inferior */
+    .layout {
+        padding-left: 0;
+        padding-bottom: calc(var(--height-player) + var(--height-nav) + var(--safe-bottom) + 16px);
+    }
+    main { padding-left: 0; }
+    .sidebar-overlay { display: none; }
+    .sidebar-menu,
+    .sidebar-menu.colapsada {
+        position: fixed;
+        top: auto;
+        bottom: calc(var(--height-player) + var(--safe-bottom));
+        left: 0;
+        z-index: 90;
+        width: 100%;
+        height: var(--height-nav);
+        padding: 0;
+        overflow: hidden;
+        box-shadow: none;
+    }
+    .sidebar-menu nav { display: flex; height: 100%; }
+    .sidebar-menu nav > div { flex: 1; }
+    .sidebar-menu nav button,
+    .sidebar-menu.colapsada nav button {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        height: 100%;
+        padding: 0;
+        font-size: 11px;
+    }
+    .sidebar-menu.colapsada nav span { display: block; }
+    .sidebar-menu .sidebar-separador,
+    .sidebar-menu .sidebar-personalized { display: none; }
+
+    /* Canciones en dos columnas, hacia abajo */
+    .featured { padding: 12px; }
+    .featured-controls { display: none; }
+    .card-section { padding: 8px 12px; }
+    .featured-row,
+    .card-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+        overflow: visible;
+    }
+    .card-row { padding: 0; background: none; }
+    .card,
+    .card--cuadrada,
+    .card--playlist,
+    .card--video { width: auto; min-width: 0; }
+
+    /* Reproductor y video */
+    .player {
+        height: calc(var(--height-player) + var(--safe-bottom));
+        padding-bottom: var(--safe-bottom);
+    }
+    .video-panel {
+        right: 8px;
+        bottom: calc(100% + var(--height-nav) + 8px);
+        width: calc(100% - 16px);
+    }
+    /* Deja espacio para que el video no tape las últimas canciones */
+    body:has(.video-panel:not(.video-panel--oculto)) .layout {
+        padding-bottom: calc(var(--height-player) + var(--height-nav) + var(--safe-bottom) + 260px);
+    }
+}

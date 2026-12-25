@@ -9,6 +9,7 @@ import FeaturedSection from './components/organisms/FeaturedSection.jsx';
 import CardSection from './components/organisms/CardSection.jsx';
 import Player from './components/organisms/Player.jsx';
 import './StyleSheet.css';
+import './styles/mobile.css';
 
 export default function App({ config, onSalir }) {
     const usuario = { ...USUARIO, nombre: config.nombre };
