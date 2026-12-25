@@ -1,4 +1,4 @@
-import PlayButton from '../atoms/PlayButton.jsx';
+import PlayButton from '../atoms/Playbutton.jsx';
 import ExplicitBadge from '../atoms/ExplicitBadge.jsx';
 
 export default function Card({ item, onClick }) {
