@@ -4,8 +4,16 @@ service cloud.firestore {
     match /privado/{documento} {
       allow read: if request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['CORREO_DE_ELLA@gmail.com', 'TU_CORREO@gmail.com'];
+        && request.auth.token.email in ['laurajramoss@gmail.com', 'edob26072006@gmail.com', 'laurar.4356@gmail.com', 'laura_varela@unitec.edu'];
       allow write: if false;
+    }
+    match /recuerdos/{recuerdo} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['laurajramoss@gmail.com', 'edob26072006@gmail.com', 'laurar.4356@gmail.com', 'laura_varela@unitec.edu'];
+      allow write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'edob26072006@gmail.com';
     }
   }
 }

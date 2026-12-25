@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import './styles/tokens.css';
-import { MOODS, USUARIO } from './data/mockData.js';
+import { USUARIO } from './data/mockData.js';
 import useAudioPlayer from './hooks/useAudioPlayer.js';
 import usePlaylist from './hooks/usePlaylist.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
 import Navbar from './components/organisms/Navbar.jsx';
-import FeaturedSection from './components/organisms/FeaturedSection.jsx';
 import CardSection from './components/organisms/CardSection.jsx';
+import Recuerdos from './components/organisms/Recuerdos.jsx';
+import { auth } from './services/firebase.js';
 import Player from './components/organisms/Player.jsx';
 import './StyleSheet.css';
 import './styles/mobile.css';
@@ -30,7 +31,19 @@ export default function App({ config, onSalir }) {
         if (listo) reproducirCancion(cancion);
     };
 
-    const conRecuerdo = canciones.filter((c) => c.recuerdo);
+    // Al abrir un recuerdo: en videos se pausa la música, en fotos suena su canción
+    const abrirRecuerdo = (r) => {
+        if (r.tipo === 'video') {
+            if (reproduciendo) alternarPlay();
+            return;
+        }
+        const cancion = canciones.find((c) => c.id === r.cancionId)
+            ?? cancionActual ?? canciones[0];
+        if (!cancion) return;
+        if (cancion.id !== cancionActual?.id) seleccionar(cancion);
+        else if (!reproduciendo) alternarPlay();
+    };
+
     const clase = (id) => `pantalla ${pantallaActiva === id ? 'seleccionada' : ''}`;
     const seccion = (titulo, items) =>
         items.length > 0 && <CardSection titulo={titulo} items={items} onSeleccionar={seleccionar} />;
@@ -64,14 +77,11 @@ export default function App({ config, onSalir }) {
                     {error && <h2>{error}</h2>}
 
                     <section className={clase('inicio')}>
-                        <FeaturedSection
-                            data={{ titulo: 'Nuestras canciones', items: canciones }}
-                            moods={MOODS}
-                            personalizada
-                            usuario={usuario}
-                            onReproducir={seleccionar}
+                        <Recuerdos
+                            canciones={canciones}
+                            esAdmin={auth.currentUser?.email === config.admin}
+                            onAbrir={abrirRecuerdo}
                         />
-                        {seccion('Con un recuerdo', conRecuerdo)}
                     </section>
 
                     <section className={clase('explorar')}>
