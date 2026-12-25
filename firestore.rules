@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /privado/{documento} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['CORREO_DE_ELLA@gmail.com', 'TU_CORREO@gmail.com'];
+      allow write: if false;
+    }
+  }
+}

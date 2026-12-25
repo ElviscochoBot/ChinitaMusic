@@ -1,7 +1,25 @@
 import { useState, useRef, useEffect } from 'react';
 
-export default function useAudioPlayer() {
-    const audioRef = useRef(null);
+let apiYouTube;
+function cargarApiYouTube() {
+    apiYouTube ??= new Promise((resolve) => {
+        if (window.YT?.Player) return resolve(window.YT);
+        window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+        const script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(script);
+    });
+    return apiYouTube;
+}
+
+export default function useAudioPlayer(cola) {
+    const contenedorRef = useRef(null);
+    const ytRef = useRef(null);
+    const colaRef = useRef(cola);
+    const actualRef = useRef(null);
+    const erroresRef = useRef(0);
+
+    const [listo, setListo] = useState(false);
     const [cancionActual, setCancionActual] = useState(null);
     const [reproduciendo, setReproduciendo] = useState(false);
     const [tiempoActual, setTiempoActual] = useState(0);
@@ -10,60 +28,103 @@ export default function useAudioPlayer() {
     const [historial, setHistorial] = useState([]);
 
     useEffect(() => {
-        if (audioRef.current) audioRef.current.volume = volumen;
-    }, [volumen]);
-
-    useEffect(() => {
-        if (cancionActual) document.title = `YouTube Music - ${cancionActual.titulo}`;
-    }, [cancionActual]);
-
-    const intentarPlay = () => {
-        const audio = audioRef.current;
-        if (!audio) return;
-        if (!audio.getAttribute('src')) {  
-            audio.pause();
-            return;
-        }
-        audio.play().catch(() => {});
-    };
+        colaRef.current = cola;
+    }, [cola]);
 
     const reproducirCancion = (cancion) => {
+        actualRef.current = cancion;
         setCancionActual(cancion);
+        setTiempoActual(0);
+        setDuracion(0);
         setHistorial((prev) => [cancion, ...prev.filter((i) => i.id !== cancion.id)]);
-        setTimeout(intentarPlay, 0); 
+        ytRef.current?.loadVideoById(cancion.videoId);
+        document.title = `${cancion.titulo} · Nuestra música`;
     };
+
+    const siguiente = () => {
+        const lista = colaRef.current;
+        if (!lista.length) return;
+        const i = lista.findIndex((c) => c.id === actualRef.current?.id);
+        reproducirCancion(lista[(i + 1) % lista.length]);
+    };
+
+    // Los eventos de YouTube necesitan la versión más reciente de "siguiente"
+    const siguienteRef = useRef(siguiente);
+    useEffect(() => {
+        siguienteRef.current = siguiente;
+    });
+
+    useEffect(() => {
+        let cancelado = false;
+        let player;
+        const contenedor = contenedorRef.current;
+
+        cargarApiYouTube().then((YT) => {
+            if (cancelado) return;
+            const hueco = document.createElement('div');
+            contenedor.appendChild(hueco);
+            player = new YT.Player(hueco, {
+                width: '100%',
+                height: '100%',
+                playerVars: { playsinline: 1, rel: 0 },
+                events: {
+                    onReady: () => {
+                        ytRef.current = player;
+                        setListo(true);
+                    },
+                    onStateChange: ({ data }) => {
+                        setReproduciendo(data === YT.PlayerState.PLAYING);
+                        if (data === YT.PlayerState.PLAYING) erroresRef.current = 0;
+                        if (data === YT.PlayerState.ENDED) siguienteRef.current();
+                    },
+                    // Si un video no permite insertarse, salta al siguiente
+                    onError: () => {
+                        erroresRef.current += 1;
+                        if (erroresRef.current < 5) siguienteRef.current();
+                    },
+                },
+            });
+        });
+
+        return () => {
+            cancelado = true;
+            ytRef.current = null;
+            player?.destroy();
+            contenedor.replaceChildren();
+        };
+    }, []);
+
+    useEffect(() => {
+        if (listo) ytRef.current?.setVolume(volumen * 100);
+    }, [volumen, listo]);
+
+    useEffect(() => {
+        const id = setInterval(() => {
+            const yt = ytRef.current;
+            if (!yt || !actualRef.current) return;
+            setTiempoActual(yt.getCurrentTime() || 0);
+            setDuracion(yt.getDuration() || 0);
+        }, 500);
+        return () => clearInterval(id);
+    }, []);
 
     const alternarPlay = () => {
-        const audio = audioRef.current;
-        if (!cancionActual || !audio) return;
-        if (audio.paused) intentarPlay();
-        else audio.pause();
+        if (!cancionActual) return;
+        if (reproduciendo) ytRef.current?.pauseVideo();
+        else ytRef.current?.playVideo();
     };
 
-    const reiniciar = () => {
-        if (audioRef.current) audioRef.current.currentTime = 0;
-    };
+    const reiniciar = () => ytRef.current?.seekTo(0, true);
 
     const cambiarProgreso = (e) => {
-        if (audioRef.current && duracion) {
-            audioRef.current.currentTime = (e.target.value / 100) * duracion;
-        }
+        if (duracion) ytRef.current?.seekTo((e.target.value / 100) * duracion, true);
     };
 
     const cambiarVolumen = (e) => setVolumen(parseFloat(e.target.value));
 
-    const audioProps = {
-        ref: audioRef,
-        src: cancionActual?.audio,
-        onPlay: () => setReproduciendo(true),
-        onPause: () => setReproduciendo(false),
-        onEnded: () => setReproduciendo(false),
-        onTimeUpdate: (e) => setTiempoActual(e.target.currentTime),
-        onLoadedMetadata: (e) => setDuracion(e.target.duration),
-    };
-
     return {
-        cancionActual, reproduciendo, tiempoActual, duracion, volumen, historial,
-        audioProps, reproducirCancion, alternarPlay, reiniciar, cambiarProgreso, cambiarVolumen,
+        contenedorRef, listo, cancionActual, reproduciendo, tiempoActual, duracion, volumen,
+        historial, reproducirCancion, siguiente, alternarPlay, reiniciar, cambiarProgreso,
+        cambiarVolumen,
     };
 }

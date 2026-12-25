@@ -1,20 +1,23 @@
-import {
-    SkipBack, SkipForward, ThumbsUp, ThumbsDown, EllipsisVertical,
-    Volume2, Repeat, Shuffle, ChevronUp,
-} from 'lucide-react';
-import PlayButton from '../atoms/PlayButton.jsx';
+import { SkipBack, SkipForward, Volume2 } from 'lucide-react';
+import PlayButton from '../atoms/Playbutton.jsx';
 import IconButton from '../atoms/IconButton.jsx';
-import ExplicitBadge from '../atoms/ExplicitBadge.jsx';
 import formatearTiempo from '../../utils/formatearTiempo.js';
+import '../../styles/video.css';
 
 export default function Player({
-    cancion, reproduciendo, tiempoActual, duracion, volumen,
-    audioProps, onAlternar, onAnterior, onProgreso, onVolumen,
+    contenedorRef, cancion, reproduciendo, tiempoActual, duracion, volumen,
+    onAlternar, onAnterior, onSiguiente, onProgreso, onVolumen,
 }) {
     const porcentaje = duracion ? (tiempoActual / duracion) * 100 : 0;
 
     return (
         <footer className="player">
+            {/* YouTube exige que el video se vea (mínimo 200 x 200) */}
+            <div className={`video-panel ${cancion ? '' : 'video-panel--oculto'}`}>
+                {cancion?.recuerdo && <p className="video-recuerdo">{cancion.recuerdo}</p>}
+                <div className="video-marco" ref={contenedorRef} />
+            </div>
+
             <input
                 type="range"
                 className="barra-progreso"
@@ -34,25 +37,17 @@ export default function Player({
                     reproduciendo={reproduciendo}
                     onClick={onAlternar}
                 />
-                <IconButton icon={SkipForward} label="Siguiente" size={22} />
+                <IconButton icon={SkipForward} label="Siguiente" onClick={onSiguiente} size={22} />
                 <span className="player-tiempo">
                     {formatearTiempo(tiempoActual)} / {formatearTiempo(duracion)}
                 </span>
             </div>
 
             <div className="cancion-actual">
-                <img src={cancion ? cancion.imagen : '/ytmusic_logo.png'} alt="Carátula" />
+                {cancion && <img src={cancion.imagen} alt="Carátula" />}
                 <div className="cancion-info">
                     <h4>{cancion ? cancion.titulo : 'Elige una canción'}</h4>
-                    <p>
-                        {cancion?.explicito && <ExplicitBadge />}
-                        {cancion ? cancion.subtitulo : '---'}
-                    </p>
-                </div>
-                <div className="player-acciones">
-                    <IconButton icon={ThumbsDown} label="No me gusta" />
-                    <IconButton icon={ThumbsUp} label="Me gusta" />
-                    <IconButton icon={EllipsisVertical} label="Más opciones" />
+                    <p>{cancion ? cancion.subtitulo : '---'}</p>
                 </div>
             </div>
 
@@ -70,12 +65,7 @@ export default function Player({
                         aria-label="Volumen"
                     />
                 </div>
-                <IconButton icon={Repeat} label="Repetir" />
-                <IconButton icon={Shuffle} label="Aleatorio" />
-                <IconButton icon={ChevronUp} label="Expandir" />
             </div>
-
-            <audio {...audioProps} />
         </footer>
     );
 }

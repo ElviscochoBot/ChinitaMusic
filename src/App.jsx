@@ -1,142 +1,105 @@
-// La app principal, algunos comentarios fueron asistidos por AI
-
-// Dependencias de React, tokens de diseño y datos simulados
 import { useState } from 'react';
 import './styles/tokens.css';
-import {
-    SECCIONES_INICIO, SECCIONES_EXPLORAR, PLAYLISTS_USUARIO,
-    VOLVER_A_ESCUCHAR, MOODS, USUARIO, BIBLIOTECA,
-} from './data/mockData.js';
-
-// Hook del reproductor, componentes de la interfaz y hoja de estilos principal
+import { MOODS, USUARIO } from './data/mockData.js';
 import useAudioPlayer from './hooks/useAudioPlayer.js';
+import usePlaylist from './hooks/usePlaylist.js';
 import Sidebar from './components/organisms/Sidebar.jsx';
 import Navbar from './components/organisms/Navbar.jsx';
 import FeaturedSection from './components/organisms/FeaturedSection.jsx';
 import CardSection from './components/organisms/CardSection.jsx';
 import Player from './components/organisms/Player.jsx';
-import './stylesheet.css';
+import './StyleSheet.css';
 
-// Componente raíz de la aplicación
-export default function App() {
-    // Controla si la barra lateral está colapsada (inicia colapsada en móviles)
+export default function App({ config, onSalir }) {
+    const usuario = { ...USUARIO, nombre: config.nombre };
     const [sidebarColapsada, setSidebarColapsada] = useState(
         () => window.matchMedia('(max-width: 768px)').matches
     );
-
-    // Controla el estado de sesión y la vista activa actual
-    const [isLoggedIn, setIsLoggedIn] = useState(true);
     const [pantallaActiva, setPantallaActiva] = useState('inicio');
 
-    // Inicializa la lógica y estado del reproductor de audio
-    const player = useAudioPlayer();
+    const { canciones, cargando, error } = usePlaylist(config.playlistId, config.recuerdos);
+    const {
+        contenedorRef, listo, cancionActual, reproduciendo, tiempoActual, duracion, volumen,
+        historial, reproducirCancion, siguiente, alternarPlay, reiniciar, cambiarProgreso,
+        cambiarVolumen,
+    } = useAudioPlayer(canciones);
 
-    // Alterna el inicio de sesión y redirige a inicio al salir desde pantallas privadas
-    const alternarSesion = () => {
-        const enPantallaPrivada = pantallaActiva === 'biblioteca' || pantallaActiva === 'historial';
-        if (isLoggedIn && enPantallaPrivada) setPantallaActiva('inicio');
-        setIsLoggedIn(!isLoggedIn);
+    // Hasta que el reproductor esté listo, un clic no haría nada
+    const seleccionar = (cancion) => {
+        if (listo) reproducirCancion(cancion);
     };
 
-    // Filtra las secciones disponibles según si el usuario tiene sesión activa
-    const visibles = (secciones) => secciones.filter((s) => isLoggedIn || !s.requiereSesion);
+    const conRecuerdo = canciones.filter((c) => c.recuerdo);
+    const clase = (id) => `pantalla ${pantallaActiva === id ? 'seleccionada' : ''}`;
+    const seccion = (titulo, items) =>
+        items.length > 0 && <CardSection titulo={titulo} items={items} onSeleccionar={seleccionar} />;
 
     return (
         <>
-            {/* Barra de navegación superior */}
             <Navbar
-                isLoggedIn={isLoggedIn}
-                usuario={USUARIO}
+                isLoggedIn
+                usuario={usuario}
                 setSidebarColapsada={setSidebarColapsada}
-                onAlternarSesion={alternarSesion}
+                onAlternarSesion={onSalir}
             />
 
-            {/* Contenedor principal con barra lateral y contenido */}
             <div className="layout">
-                {/* Fondo decorativo con gradiente */}
                 <div className="fondo-gradiente"></div>
 
-                {/* Capa superpuesta para cerrar la barra lateral al hacer clic fuera */}
                 {!sidebarColapsada && (
                     <div className="sidebar-overlay" onClick={() => setSidebarColapsada(true)} />
                 )}
 
-                {/* Menú lateral de navegación y playlists del usuario */}
                 <Sidebar
                     colapsada={sidebarColapsada}
                     pantallaActiva={pantallaActiva}
                     onCambiarPantalla={setPantallaActiva}
-                    isLoggedIn={isLoggedIn}
-                    playlists={PLAYLISTS_USUARIO}
+                    isLoggedIn
+                    playlists={[{ id: 1, titulo: 'Love' }]}
                 />
 
-                {/* Área principal que alterna entre las distintas pantallas */}
                 <main>
-                    {/* Pantalla de inicio con sección destacada y recomendaciones */}
-                    <section id="inicio" className={`pantalla ${pantallaActiva === 'inicio' ? 'seleccionada' : ''}`}>
+                    {cargando && <h2>Cargando nuestras canciones…</h2>}
+                    {error && <h2>{error}</h2>}
+
+                    <section className={clase('inicio')}>
                         <FeaturedSection
-                            data={isLoggedIn ? VOLVER_A_ESCUCHAR : { ...VOLVER_A_ESCUCHAR, titulo: 'Descubre música' }}
+                            data={{ titulo: 'Nuestras canciones', items: canciones }}
                             moods={MOODS}
-                            personalizada={isLoggedIn}
-                            usuario={USUARIO}
-                            onReproducir={player.reproducirCancion}
+                            personalizada
+                            usuario={usuario}
+                            onReproducir={seleccionar}
                         />
-                        {visibles(SECCIONES_INICIO).map((s) => (
-                            <CardSection key={s.id} titulo={s.titulo} items={s.items} onSeleccionar={player.reproducirCancion} />
-                        ))}
+                        {seccion('Con un recuerdo', conRecuerdo)}
                     </section>
 
-                    {/* Pantalla para explorar nuevo contenido */}
-                    <section id="explorar" className={`pantalla ${pantallaActiva === 'explorar' ? 'seleccionada' : ''}`}>
-                        {visibles(SECCIONES_EXPLORAR).map((s) => (
-                            <CardSection key={s.id} titulo={s.titulo} items={s.items} onSeleccionar={player.reproducirCancion} />
-                        ))}
+                    <section className={clase('explorar')}>
+                        {seccion('Al revés', [...canciones].reverse())}
                     </section>
 
-                    {/* Pantalla con la biblioteca guardada del usuario */}
-                    <section id="biblioteca" className={`pantalla ${pantallaActiva === 'biblioteca' ? 'seleccionada' : ''}`}>
-                        <h1>Biblioteca</h1>
-                        {visibles(BIBLIOTECA).length > 0 ? (
-                            visibles(BIBLIOTECA).map((s) => (
-                                <CardSection key={s.id} titulo={s.titulo} items={s.items} onSeleccionar={player.reproducirCancion} />
-                            ))
-                        ) : (
-                            <h1>Biblioteca</h1>
-                        )}
+                    <section className={clase('biblioteca')}>
+                        {seccion('Toda la playlist', canciones)}
                     </section>
 
-                    {/* Pantalla con el historial de canciones reproducidas */}
-                    <section id="historial" className={`pantalla ${pantallaActiva === 'historial' ? 'seleccionada' : ''}`}>
-                        {player.historial.length > 0 ? (
-                            <CardSection
-                                titulo="Escuchado recientemente"
-                                items={player.historial}
-                                onSeleccionar={player.reproducirCancion}
-                            />
-                        ) : (
-                            <h1>Historial vacío</h1>
-                        )}
-                    </section>
-
-                    {/* Pantalla dedicada a las playlists */}
-                    <section id="playlists" className={`pantalla ${pantallaActiva === 'playlists' ? 'seleccionada' : ''}`}>
-                        <h1>Playlists</h1>
+                    <section className={clase('historial')}>
+                        {seccion('Escuchado recientemente', historial)}
+                        {historial.length === 0 && <h1>Historial vacío</h1>}
                     </section>
                 </main>
             </div>
 
-            {/* Barra inferior con controles de reproducción */}
             <Player
-                cancion={player.cancionActual}
-                reproduciendo={player.reproduciendo}
-                tiempoActual={player.tiempoActual}
-                duracion={player.duracion}
-                volumen={player.volumen}
-                audioProps={player.audioProps}
-                onAlternar={player.alternarPlay}
-                onAnterior={player.reiniciar}
-                onProgreso={player.cambiarProgreso}
-                onVolumen={player.cambiarVolumen}
+                contenedorRef={contenedorRef}
+                cancion={cancionActual}
+                reproduciendo={reproduciendo}
+                tiempoActual={tiempoActual}
+                duracion={duracion}
+                volumen={volumen}
+                onAlternar={alternarPlay}
+                onAnterior={reiniciar}
+                onSiguiente={siguiente}
+                onProgreso={cambiarProgreso}
+                onVolumen={cambiarVolumen}
             />
         </>
     );
