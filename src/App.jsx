@@ -26,20 +26,34 @@ export default function App({ config, onSalir }) {
         cambiarVolumen,
     } = useAudioPlayer(canciones);
 
+    const [videoCerrado, setVideoCerrado] = useState(false);
+    // Mientras algo suena, el video siempre se ve
+    const videoVisible = Boolean(cancionActual) && (reproduciendo || !videoCerrado);
+
+    // La flecha: al ocultar el video se pausa, al mostrarlo continúa
+    const alternarVideo = () => {
+        setVideoCerrado(videoVisible);
+        if (videoVisible === reproduciendo) alternarPlay();
+    };
+
     // Hasta que el reproductor esté listo, un clic no haría nada
     const seleccionar = (cancion) => {
-        if (listo) reproducirCancion(cancion);
+        if (!listo) return;
+        setVideoCerrado(false);
+        reproducirCancion(cancion);
     };
 
     // Al abrir un recuerdo: en videos se pausa la música, en fotos suena su canción
     const abrirRecuerdo = (r) => {
         if (r.tipo === 'video') {
             if (reproduciendo) alternarPlay();
+            setVideoCerrado(true);
             return;
         }
         const cancion = canciones.find((c) => c.id === r.cancionId)
             ?? cancionActual ?? canciones[0];
         if (!cancion) return;
+        setVideoCerrado(false);
         if (cancion.id !== cancionActual?.id) seleccionar(cancion);
         else if (!reproduciendo) alternarPlay();
     };
@@ -102,6 +116,8 @@ export default function App({ config, onSalir }) {
             <Player
                 contenedorRef={contenedorRef}
                 cancion={cancionActual}
+                videoVisible={videoVisible}
+                onAlternarVideo={alternarVideo}
                 reproduciendo={reproduciendo}
                 tiempoActual={tiempoActual}
                 duracion={duracion}

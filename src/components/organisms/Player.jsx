@@ -1,4 +1,4 @@
-import { SkipBack, SkipForward, Volume2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import PlayButton from '../atoms/Playbutton.jsx';
 import IconButton from '../atoms/IconButton.jsx';
 import formatearTiempo from '../../utils/formatearTiempo.js';
@@ -6,14 +6,14 @@ import '../../styles/video.css';
 
 export default function Player({
     contenedorRef, cancion, reproduciendo, tiempoActual, duracion, volumen,
-    onAlternar, onAnterior, onSiguiente, onProgreso, onVolumen,
+    onAlternar, onAnterior, videoVisible, onAlternarVideo, onSiguiente, onProgreso, onVolumen,
 }) {
     const porcentaje = duracion ? (tiempoActual / duracion) * 100 : 0;
 
     return (
         <footer className="player">
             {/* YouTube exige que el video se vea (mínimo 200 x 200) */}
-            <div className={`video-panel ${cancion ? '' : 'video-panel--oculto'}`}>
+            <div className={`video-panel ${videoVisible ? '' : 'video-panel--oculto'}`}>
                 {cancion?.recuerdo && <p className="video-recuerdo">{cancion.recuerdo}</p>}
                 <div className="video-marco" ref={contenedorRef} />
             </div>
@@ -49,6 +49,15 @@ export default function Player({
                     <h4>{cancion ? cancion.titulo : 'Elige una canción'}</h4>
                     <p>{cancion ? cancion.subtitulo : '---'}</p>
                 </div>
+                {cancion && (
+                    <IconButton
+                        className="boton-video"
+                        icon={videoVisible ? ChevronDown : ChevronUp}
+                        label={videoVisible ? 'Ocultar video y pausar' : 'Mostrar video'}
+                        onClick={onAlternarVideo}
+                        size={24}
+                    />
+                )}
             </div>
 
             <div className="player-der">

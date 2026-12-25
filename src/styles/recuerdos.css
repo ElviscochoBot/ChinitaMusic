@@ -62,3 +62,30 @@ body:has(.visor) .video-recuerdo { display: none; }
 @media (max-width: 600px) {
     .visor { bottom: calc(var(--height-player) + env(safe-area-inset-bottom, 0px) + 219px); }
 }
+
+/* Flecha para mostrar u ocultar el video */
+.cancion-actual .boton-video { margin-left: auto; }
+
+/* Sin video a la vista, la foto o el video del recuerdo usa toda la pantalla */
+body:not(:has(.video-panel:not(.video-panel--oculto))) .visor {
+    right: 0;
+    bottom: var(--height-player);
+}
+
+/* Con el video a la vista, el contenido tiene su propio espacio y no queda tapado */
+@media (min-width: 601px) {
+    body:has(.video-panel:not(.video-panel--oculto)) main { padding-right: 384px; }
+}
+@media (max-width: 600px) {
+    body:not(:has(.video-panel:not(.video-panel--oculto))) .visor {
+        bottom: calc(var(--height-player) + env(safe-area-inset-bottom, 0px));
+    }
+    body:has(.video-panel:not(.video-panel--oculto)) .layout { min-height: 0; padding-bottom: 0; }
+    body:has(.video-panel:not(.video-panel--oculto)) main {
+        box-sizing: border-box;
+        height: calc(100dvh - var(--height-player) - var(--height-nav) - var(--safe-bottom) - 219px);
+        overflow-y: auto;
+    }
+    body:has(.video-panel:not(.video-panel--oculto)) { min-height: 0; overflow: hidden; }
+    .video-recuerdo { display: none; }
+}
