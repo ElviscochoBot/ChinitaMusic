@@ -99,11 +99,11 @@ export default function App({ config, onSalir }) {
                     </section>
 
                     <section className={clase('explorar')}>
-                        {seccion('Al revés', [...canciones].reverse())}
+                        {seccion('Nuestra Playlist', [...canciones].reverse())}
                     </section>
 
                     <section className={clase('biblioteca')}>
-                        {seccion('Toda la playlist', canciones)}
+                        {seccion('Más Canciones bb', canciones)}
                     </section>
 
                     <section className={clase('historial')}>
