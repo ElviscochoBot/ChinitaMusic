@@ -7,7 +7,6 @@ import Sidebar from './components/organisms/Sidebar.jsx';
 import Navbar from './components/organisms/Navbar.jsx';
 import CardSection from './components/organisms/CardSection.jsx';
 import Recuerdos from './components/organisms/Recuerdos.jsx';
-import { auth } from './services/firebase.js';
 import Player from './components/organisms/Player.jsx';
 import './StyleSheet.css';
 import './styles/mobile.css';
@@ -93,7 +92,7 @@ export default function App({ config, onSalir }) {
                     <section className={clase('inicio')}>
                         <Recuerdos
                             canciones={canciones}
-                            esAdmin={auth.currentUser?.email === config.admin}
+                            esAdmin
                             onAbrir={abrirRecuerdo}
                         />
                     </section>
